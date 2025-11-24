@@ -1,0 +1,97 @@
+# Terraform 정합성을 위해 Import가 필요하며, Import에 필요한 리소스 ID 값을 정리해둔 파일
+# Import된 NCP 리소스는 terraform.tfstate 파일에 기록되어 이후 plan/apply 시 기존 리소스와 연동됨
+
+VPC
+
+dlight-vpc → VPC 번호 (예: 	126656)
+ㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡ
+
+Subnet
+
+    tachyon-pub-sub	270551	 운영중	dlight-vpc	10.0.20.0/24	KR-1	Y (Public)	일반	
+	tachyon-cdb	268180	 운영중	dlight-vpc	10.0.19.192/27	KR-1	N (Private)	일반	
+	tachyon-pri-lb	268179	 운영중	dlight-vpc	10.0.19.64/26	KR-1	N (Private)	LoadBalancer	
+	tachyon-pub-lb	268178	 운영중	dlight-vpc	10.0.19.0/26	KR-1	Y (Public)	LoadBalancer	
+	tachyon-pub-natgw	268176	 운영중	dlight-vpc	10.0.19.160/27	KR-1	Y (Public)	NatGateway	
+	tachyon-pri-bastion	268174	 운영중	dlight-vpc	10.0.19.128/27	KR-1	N (Private)	일반	
+	tachyon-opensearch	268155	 운영중	dlight-vpc	10.0.18.0/24	KR-1	N (Private)	일반	
+	tachyon-nks-worker2	268153	 운영중	dlight-vpc	10.0.17.0/24	KR-1	N (Private)	일반	
+	tachyon-nks-worker1	268152	 운영중	dlight-vpc	10.0.16.0/24	KR-1	N (Private)	일반
+ㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡ
+
+NAT Gateway
+
+tachyon-natgw → NAT Gateway 번호 
+    tachyon-natgw (111633629)
+
+ㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡ
+
+Server(인스턴스)
+
+tachyon-pub-bastion, tachyon-ai, tachyon-dev → 서버 인스턴스 번호
+	tachyon-pub-bastion (112711645)
+    tachyon-ai (111633120)
+    tachyon-dev (111633066)
+ㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡ
+
+Load Balancer
+
+tachyon-nlb, tachyon-alb → LB 번호
+    tachyon-nlb (112715095)
+    tachyon-alb (112714706)
+
+ㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡ
+
+Target Group
+
+tachyon-ingest-8080, tachyon-proc-8093, tachyon-api-8090,
+tachyon-auth-8081, tachyon-tg-frontend-80 → TG 번호
+tachyon-ingest-8080 (4538839)
+tachyon-proc-8093 (4538776)
+tachyon-api-8090 (4538767)
+tachyon-auth-8081 (4538752)
+tachyon-tg-frontend-80 (4538723)
+
+ㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡ
+
+Cloud DB(MySQL)
+
+tachyon-service, tachyon-service2 → 각각 DB 인스턴스 ID/No
+
+tachyon-service (112712466)
+tachyon-service2 (111637329)
+
+ㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡ
+
+Search Engine
+
+tachyon-cluster → cluster ID
+    tachyon-cluster(111723405)
+
+ㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡ
+
+NKS
+
+tachyon-cluster → cluster UUID, node pool 이름·ID
+1afe4fe6-1f40-4b6a-a5f9-b2a636c8d323, tachyon-node-pool(111634059), 노드: tachyon-node-pool-w-94aa(111634099), tachyon-node-pool-w-5522(111634111)
+
+ㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡ
+
+ACG
+
+tachyon-pub-bastion, tachyon-ai, tachyon-dev → ACG 번호
+	tachyon-ai	317114	dlight-vpc	1		
+	tackyon-dev	317113	dlight-vpc	1		
+	tachyon-pub-bastion	317112	dlight-vpc	1		
+	searchengine-mo-1uimbx	314382	dlight-vpc	3	
+	searchengine-m-1uimbx	314381	dlight-vpc	1		
+	searchengine-do-1uimbx	314380	dlight-vpc	3		
+	cloud-mysql-1ugrwx	314101	dlight-vpc	2	
+	cloud-mysql-1ugrul	314100	dlight-vpc	2	
+	nks-29548-1ugpcl	314067	dlight-vpc	3		
+	dlight-vpc-default-acg	314055	dlight-vpc	0	VPC [dlight-vpc] default ACG
+
+ㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡ
+
+serverImageNo
+: 107029409

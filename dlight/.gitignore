@@ -1,0 +1,23 @@
+# Terraform local state
+.terraform/
+.terraform.lock.hcl
+
+*.tfstate
+*.tfstate.backup
+crash.log
+crash.*.log
+
+# 개인 변수/비밀번호 들어가는 파일
+terraform.tfvars
+*.tfvars.json
+
+# override / local 전용 파일
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# 편집기 관련
+.vscode/
+.idea/
+.DS_Store
